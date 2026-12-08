@@ -29,7 +29,7 @@ PHRASES = [
     "6+ years · Denizli, Turkey",
 ]
 
-APPS = ["sporsepeti", "onyra", "bakeworth", "habitfold", "dhikr-lock"]
+APPS = ["sporsepeti", "dhikr-lock", "onyra", "bakeworth", "habitfold"]
 WORK = ["Remote", "Hybrid", "On-site"]
 CX, CY = 1005, 172
 
@@ -90,6 +90,7 @@ def header(t):
     <radialGradient id="g1"><stop offset="0" stop-color="{t['accent']}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
     <radialGradient id="g2"><stop offset="0" stop-color="{t['accent2']}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{t['accent2']}" stop-opacity="0"/></radialGradient>
     <linearGradient id="title" x1="0" x2="1"><stop offset="0" stop-color="{t['accent']}"/><stop offset="1" stop-color="{t['accent2']}"/></linearGradient>
+    <linearGradient id="btn" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
     <linearGradient id="fade" x1="0" x2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="{t['text']}" opacity="{t['grid']}"/></pattern>
     <mask id="gridmask"><rect width="1200" height="340" fill="url(#fade)"/></mask>
@@ -111,9 +112,13 @@ def header(t):
     @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
     .pulse {{ transform-origin: 84px 59px; animation: pulse 2.2s ease-out infinite; }}
     @keyframes pulse {{ from {{ opacity: .55; transform: scale(1); }} to {{ opacity: 0; transform: scale(2.8); }} }}
+    .nudge {{ animation: nudge 1.6s ease-in-out infinite; }}
+    @keyframes nudge {{ 0%, 100% {{ transform: translateX(0); }} 50% {{ transform: translateX(6px); }} }}
+    .shine {{ animation: shine 3.2s ease-in-out infinite; }}
+    @keyframes shine {{ 0%, 70%, 100% {{ fill-opacity: 0; }} 80% {{ fill-opacity: .18; }} }}
     {phrase_css}
     @media (prefers-reduced-motion: reduce) {{
-      .drift1, .drift2, .bob, .spin, .spin2, .pulse {{ animation: none; }}
+      .drift1, .drift2, .bob, .spin, .spin2, .pulse, .nudge, .shine {{ animation: none; }}
       .ph {{ animation: none; opacity: 0; }} .ph.first {{ opacity: 1; }}
     }}
   </style>
@@ -147,6 +152,12 @@ def header(t):
       {phrases}
     </g>
     <g class="up" style="animation-delay:.65s">{chips}</g>
+    <g class="up" style="animation-delay:.8s">
+      <rect x="448" y="274" width="212" height="40" rx="8" fill="url(#btn)"/>
+      <rect x="448" y="274" width="212" height="40" rx="8" fill="#fff" fill-opacity="0" class="shine"/>
+      <text x="468" y="300" font-size="18.5" font-weight="700" fill="#fff">View portfolio</text>
+      <g class="nudge"><path d="M611 294h22m-8-8 8 8-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
   </g>
   <rect x="1" y="1" width="1198" height="338" rx="26" fill="none" stroke="{t['line']}"/>
 </svg>
