@@ -96,8 +96,8 @@ The repository is private, so most of that work doesn't show up on this page.
 ## 🛠️ What I work with
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter,dart,swift,kotlin,firebase,gcp,nodejs,ts,go,nextjs,sqlite,githubactions,xcode,androidstudio,figma&perline=15&theme=dark">
-  <img alt="Flutter, Dart, Swift, Kotlin, Firebase, Google Cloud, Node.js, TypeScript, Go, Next.js, SQLite, GitHub Actions, Xcode, Android Studio, Figma" src="https://skillicons.dev/icons?i=flutter,dart,swift,kotlin,firebase,gcp,nodejs,ts,go,nextjs,sqlite,githubactions,xcode,androidstudio,figma&perline=15&theme=light">
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter%2Cdart%2Cswift%2Ckotlin%2Cfirebase%2Cgcp%2Cnodejs%2Cts%2Cgo%2Cnextjs%2Csqlite%2Cgithubactions%2Cxcode%2Candroidstudio%2Cfigma&perline=15&theme=dark">
+  <img alt="Flutter, Dart, Swift, Kotlin, Firebase, Google Cloud, Node.js, TypeScript, Go, Next.js, SQLite, GitHub Actions, Xcode, Android Studio, Figma" src="https://skillicons.dev/icons?i=flutter%2Cdart%2Cswift%2Ckotlin%2Cfirebase%2Cgcp%2Cnodejs%2Cts%2Cgo%2Cnextjs%2Csqlite%2Cgithubactions%2Cxcode%2Candroidstudio%2Cfigma&perline=15&theme=light">
 </picture>
 
 <sub>Also: Provider · BLoC · GetX · go_router · RevenueCat · StoreKit 2 · FCM / APNs · Codemagic · Vertex AI / Gemini</sub>
