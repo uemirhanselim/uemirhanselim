@@ -29,7 +29,7 @@ PHRASES = [
     "6+ years · Denizli, Turkey",
 ]
 
-APPS = ["sporsepeti", "dhikr-lock", "onyra", "bakeworth", "habitfold"]
+APPS = ["sporsepeti", "onyra", "bakeworth", "habitfold", "dhikr-lock"]
 WORK = ["Remote", "Hybrid", "On-site"]
 CX, CY = 1005, 172
 
