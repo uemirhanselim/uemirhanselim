@@ -33,7 +33,7 @@ Product, design, code, native layers, backend, subscriptions and the store pages
     <td width="50%" valign="top">
       <img src="assets/icons/dhikr-lock.png" width="56" align="left" alt="Dhikr Lock icon">
       <b><a href="https://apps.apple.com/app/id6818562757">Dhikr Lock</a></b><br>
-      <sub>Flutter · Swift · Kotlin · ~45k lines</sub>
+      <sub>Flutter · Swift · Kotlin</sub>
       <br clear="left">
       An app blocker for Muslims: before a distracting app opens, you get a verse, a hadith or a short dhikr.
       Screen Time shield and device-activity extensions plus a WidgetKit widget on iOS, a Kotlin AccessibilityService on Android, 85 test files.
@@ -42,7 +42,7 @@ Product, design, code, native layers, backend, subscriptions and the store pages
     <td width="50%" valign="top">
       <img src="assets/icons/onyra.png" width="56" align="left" alt="Onyra icon">
       <b><a href="https://apps.apple.com/app/id6831313877">Onyra</a></b><br>
-      <sub>Flutter · Firebase · Gemini · ~16k lines</sub>
+      <sub>Flutter · Firebase · Gemini</sub>
       <br clear="left">
       A private AI dream journal. Say your dream out loud and get a reading and a painting of it in about a minute.
       The AI runs in TypeScript Cloud Functions on Vertex AI, while dreams stay in SQLite on the device. 34 languages, with a test matrix that renders every screen in each one.
@@ -75,9 +75,9 @@ Product, design, code, native layers, backend, subscriptions and the store pages
 
 <img src="assets/icons/sporsepeti.png" width="56" align="right" alt="Sporsepeti icon">
 
-- **Challenge system (~19k lines).** I designed and built the Defi League challenge model end to end in two months: ticket checkout with 3-D Secure recovery, standings, a league group chat, score confirmation and disputes, campaign codes.
-- **Opponent Finder (~25k lines).** The matchmaking module: filters, map view, city rankings with ELO changes, level-based matching and rescheduling with the opponent's approval.
-- **Subscriptions.** I own RevenueCat in the app: Paywall v2, the rebuilt Subscription V3, pricing experiments and a Yearly Plus plan. 2.4k lines of legacy code removed along the way.
+- **Challenge system.** I designed and built the Defi League challenge model end to end in two months: ticket checkout with 3-D Secure recovery, standings, a league group chat, score confirmation and disputes, campaign codes.
+- **Opponent Finder.** The matchmaking module: filters, map view, city rankings with ELO changes, level-based matching and rescheduling with the opponent's approval.
+- **Subscriptions.** I own RevenueCat in the app: Paywall v2, the rebuilt Subscription V3, pricing experiments and a Yearly Plus plan, and cleared out the old paywall code along the way.
 - **Releases.** I shipped every store release from v2.2.20 to v2.41 on GitHub Actions and Codemagic, added dSYM uploads to Crashlytics and moved iOS to Swift Package Manager.
 - **Backend when a feature needs it.** Node/Express endpoints with tests and OpenAPI docs, a TypeScript Cloud Function for league tickets, Go changes in the ELO service.
 

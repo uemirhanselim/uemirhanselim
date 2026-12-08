@@ -8,6 +8,7 @@ next to this file. App icons are read from assets/icons and embedded, because
 an SVG shown through <img> can't load other files.
 """
 import base64
+import math
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -25,10 +26,12 @@ PHRASES = [
     "I build mobile apps and ship them.",
     "Flutter · Swift · Kotlin · Node.js · Go",
     "Four apps on the App Store, built alone",
-    "6+ years · Denizli, Turkey · remote",
+    "6+ years · Denizli, Turkey",
 ]
 
-APPS = ["dhikr-lock", "onyra", "habitfold", "bakeworth"]
+APPS = ["sporsepeti", "onyra", "bakeworth", "habitfold", "dhikr-lock"]
+WORK = ["Remote", "Hybrid", "On-site"]
+CX, CY = 1005, 172
 
 
 def icon_uri(name):
@@ -49,26 +52,36 @@ def header(t):
       100% {{ opacity: 0; transform: translateY(-12px); }}
     }}"""
     phrases = "\n".join(
-        f'<text class="ph{" first" if i == 0 else ""}" style="animation-delay:{i * 3}s" x="94" y="272" '
+        f'<text class="ph{" first" if i == 0 else ""}" style="animation-delay:{i * 3}s" x="94" y="252" '
         f'font-size="24" fill="{t["muted"]}">{p}</text>'
         for i, p in enumerate(PHRASES)
     )
 
-    # 2×2 cluster of app icons on the right, each bobbing on its own beat.
-    spots = [(866, 74, -6), (1000, 58, 5), (850, 196, 4), (990, 180, -4)]
+    # Five app icons on a pentagon around the rings, each bobbing on its own beat.
+    size, radius = 90, 106
+    spots = []
+    for i in range(len(APPS)):
+        a = math.radians(-90 + i * 360 / len(APPS))
+        spots.append((round(CX + radius * math.cos(a) - size / 2), round(CY + radius * math.sin(a) - size / 2), (-5, 4, -3, 5, -4)[i]))
     icons = []
     for i, (name, (x, y, rot)) in enumerate(zip(APPS, spots)):
+        h = size / 2
         icons.append(f"""
-      <g class="bob" style="animation-delay:{-i * 1.4}s">
-        <g transform="rotate({rot} {x + 52} {y + 52})">
-          <rect x="{x + 2}" y="{y + 8}" width="104" height="104" rx="24" fill="#000" opacity=".18" filter="url(#soft)"/>
-          <image href="{icon_uri(name)}" x="{x}" y="{y}" width="104" height="104" clip-path="url(#r{i})"/>
-          <rect x="{x}" y="{y}" width="104" height="104" rx="24" fill="none" stroke="{t['line']}" stroke-opacity=".6"/>
+      <g class="bob" style="animation-delay:{-i * 1.1}s">
+        <g transform="rotate({rot} {x + h} {y + h})">
+          <rect x="{x + 2}" y="{y + 7}" width="{size}" height="{size}" rx="21" fill="#000" opacity=".18" filter="url(#soft)"/>
+          <image href="{icon_uri(name)}" x="{x}" y="{y}" width="{size}" height="{size}" clip-path="url(#r{i})"/>
+          <rect x="{x}" y="{y}" width="{size}" height="{size}" rx="21" fill="none" stroke="{t['line']}" stroke-opacity=".6"/>
         </g>
       </g>""")
     clips = "".join(
-        f'<clipPath id="r{i}"><rect x="{x}" y="{y}" width="104" height="104" rx="24"/></clipPath>'
+        f'<clipPath id="r{i}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="21"/></clipPath>'
         for i, (x, y, _) in enumerate(spots)
+    )
+    chips = "".join(
+        f'<rect x="{64 + i * 124}" y="274" width="112" height="40" rx="8" fill="{t["text"]}" fill-opacity=".04" stroke="{t["line"]}"/>'
+        f'<text x="{120 + i * 124}" y="300" text-anchor="middle" font-size="18.5" font-weight="600" fill="{t["text"]}" fill-opacity=".8">{w}</text>'
+        for i, w in enumerate(WORK)
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" font-family="{FONT}">
@@ -93,10 +106,10 @@ def header(t):
     @keyframes d2 {{ to {{ transform: translate(-140px, -30px); }} }}
     .bob {{ animation: bob 5.6s ease-in-out infinite; }}
     @keyframes bob {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-9px); }} }}
-    .spin {{ transform-origin: 1005px 172px; animation: spin 40s linear infinite; }}
-    .spin2 {{ transform-origin: 1005px 172px; animation: spin 26s linear infinite reverse; }}
+    .spin {{ transform-origin: {CX}px {CY}px; animation: spin 40s linear infinite; }}
+    .spin2 {{ transform-origin: {CX}px {CY}px; animation: spin 26s linear infinite reverse; }}
     @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
-    .pulse {{ transform-origin: 86px 66px; animation: pulse 2.2s ease-out infinite; }}
+    .pulse {{ transform-origin: 84px 59px; animation: pulse 2.2s ease-out infinite; }}
     @keyframes pulse {{ from {{ opacity: .55; transform: scale(1); }} to {{ opacity: 0; transform: scale(2.8); }} }}
     {phrase_css}
     @media (prefers-reduced-motion: reduce) {{
@@ -112,27 +125,28 @@ def header(t):
     <rect width="1200" height="340" fill="url(#dots)" mask="url(#gridmask)"/>
 
     <g class="spin" fill="none" stroke="{t['accent']}" stroke-opacity=".35">
-      <circle cx="1005" cy="172" r="152" stroke-dasharray="2 10" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="1157" cy="172" r="5" fill="{t['accent']}" fill-opacity=".9" stroke="none"/>
+      <circle cx="{CX}" cy="{CY}" r="162" stroke-dasharray="2 10" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="{CX + 162}" cy="{CY}" r="5" fill="{t['accent']}" fill-opacity=".9" stroke="none"/>
     </g>
     <g class="spin2" fill="none" stroke="{t['accent2']}" stroke-opacity=".25">
-      <circle cx="1005" cy="172" r="118" stroke-dasharray="1 7" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="1005" cy="54" r="4" fill="{t['accent2']}" fill-opacity=".9" stroke="none"/>
+      <circle cx="{CX}" cy="{CY}" r="58" stroke-dasharray="1 7" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="{CX}" cy="{CY - 58}" r="4" fill="{t['accent2']}" fill-opacity=".9" stroke="none"/>
     </g>
     {''.join(icons)}
 
     <g class="up" style="animation-delay:.05s">
-      <rect x="64" y="46" width="300" height="40" rx="20" fill="{t['accent']}" fill-opacity=".10" stroke="{t['accent']}" stroke-opacity=".35"/>
-      <circle class="pulse" cx="86" cy="66" r="5" fill="#22c55e"/>
-      <circle cx="86" cy="66" r="5.5" fill="#22c55e"/>
-      <text x="102" y="72.5" font-size="17" font-weight="600" fill="{t['accent']}">Open to new roles · freelance</text>
+      <rect x="64" y="40" width="200" height="38" rx="8" fill="{t['accent']}" fill-opacity=".10" stroke="{t['accent']}" stroke-opacity=".35"/>
+      <circle class="pulse" cx="84" cy="59" r="5" fill="#22c55e"/>
+      <circle cx="84" cy="59" r="5.5" fill="#22c55e"/>
+      <text x="99" y="65" font-size="17" font-weight="600" fill="{t['accent']}">Open to new roles</text>
     </g>
-    <text class="up" style="animation-delay:.18s" x="61" y="158" font-size="60" font-weight="800" letter-spacing="-1.6" fill="{t['text']}">Emirhan Selim Uzun</text>
-    <text class="up" style="animation-delay:.32s" x="64" y="212" font-size="35" font-weight="700" letter-spacing="-.6" fill="url(#title)">Senior Flutter Developer</text>
+    <text class="up" style="animation-delay:.18s" x="61" y="146" font-size="60" font-weight="800" letter-spacing="-1.6" fill="{t['text']}">Emirhan Selim Uzun</text>
+    <text class="up" style="animation-delay:.32s" x="64" y="198" font-size="35" font-weight="700" letter-spacing="-.6" fill="url(#title)">Senior Flutter Developer</text>
     <g class="up" style="animation-delay:.5s">
-      <text x="64" y="272" font-size="24" font-weight="700" fill="{t['accent']}">›</text>
+      <text x="64" y="252" font-size="24" font-weight="700" fill="{t['accent']}">›</text>
       {phrases}
     </g>
+    <g class="up" style="animation-delay:.65s">{chips}</g>
   </g>
   <rect x="1" y="1" width="1198" height="338" rx="26" fill="none" stroke="{t['line']}"/>
 </svg>
