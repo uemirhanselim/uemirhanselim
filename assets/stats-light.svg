@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>6+ years · 478 merged PRs at Sporsepeti · 4 apps on the App Store · 34 languages in a single app</title>
+  <defs><linearGradient id="num" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+  <style>
+    .up { animation: up .8s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .up { animation: none; } }
+  </style>
+    <g class="up" style="animation-delay:0.10s">
+      <rect x="0.5" y=".5" width="284" height="139" rx="20" fill="#ffffff" stroke="#e4e4de"/>
+      <text x="142.5" y="72" text-anchor="middle" font-size="50" font-weight="800" letter-spacing="-1" fill="url(#num)">6+</text>
+      <text x="142.5" y="110" text-anchor="middle" font-size="19" fill="#5d626d">years building mobile apps</text>
+    </g>
+    <g class="up" style="animation-delay:0.22s">
+      <rect x="305.5" y=".5" width="284" height="139" rx="20" fill="#ffffff" stroke="#e4e4de"/>
+      <text x="447.5" y="72" text-anchor="middle" font-size="50" font-weight="800" letter-spacing="-1" fill="url(#num)">478</text>
+      <text x="447.5" y="110" text-anchor="middle" font-size="19" fill="#5d626d">merged PRs at Sporsepeti</text>
+    </g>
+    <g class="up" style="animation-delay:0.34s">
+      <rect x="610.5" y=".5" width="284" height="139" rx="20" fill="#ffffff" stroke="#e4e4de"/>
+      <text x="752.5" y="72" text-anchor="middle" font-size="50" font-weight="800" letter-spacing="-1" fill="url(#num)">4</text>
+      <text x="752.5" y="110" text-anchor="middle" font-size="19" fill="#5d626d">apps on the App Store</text>
+    </g>
+    <g class="up" style="animation-delay:0.46s">
+      <rect x="915.5" y=".5" width="284" height="139" rx="20" fill="#ffffff" stroke="#e4e4de"/>
+      <text x="1057.5" y="72" text-anchor="middle" font-size="50" font-weight="800" letter-spacing="-1" fill="url(#num)">34</text>
+      <text x="1057.5" y="110" text-anchor="middle" font-size="19" fill="#5d626d">languages in a single app</text>
+    </g>
+</svg>
